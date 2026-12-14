@@ -1,0 +1,84 @@
+{
+  "routes": [
+    {
+      "id": "buyeo_to_damul",
+      "fromLocationId": "buyeo_palace",
+      "toLocationId": "damul_hideout",
+      "travelMode": "horse",
+      "travelMinutes": 8,
+      "unlockFlag": "chapter_02_complete"
+    },
+    {
+      "id": "damul_to_habaek",
+      "fromLocationId": "damul_hideout",
+      "toLocationId": "habaek_village",
+      "travelMode": "foot",
+      "travelMinutes": 6,
+      "unlockFlag": "chapter_03_complete"
+    },
+    {
+      "id": "habaek_to_jolbon",
+      "fromLocationId": "habaek_village",
+      "toLocationId": "jolbon_settlement",
+      "travelMode": "horse",
+      "travelMinutes": 12,
+      "unlockFlag": "chapter_04_complete"
+    },
+    {
+      "id": "jolbon_to_gyeru",
+      "fromLocationId": "jolbon_settlement",
+      "toLocationId": "gyeru",
+      "travelMode": "foot",
+      "travelMinutes": 3,
+      "unlockFlag": ""
+    },
+    {
+      "id": "jolbon_to_biryu",
+      "fromLocationId": "jolbon_settlement",
+      "toLocationId": "biryu",
+      "travelMode": "horse",
+      "travelMinutes": 5,
+      "unlockFlag": ""
+    },
+    {
+      "id": "jolbon_to_haengin",
+      "fromLocationId": "jolbon_settlement",
+      "toLocationId": "haengin",
+      "travelMode": "horse",
+      "travelMinutes": 7,
+      "unlockFlag": ""
+    },
+    {
+      "id": "jolbon_to_xuantu",
+      "fromLocationId": "jolbon_settlement",
+      "toLocationId": "xuantu",
+      "travelMode": "horse",
+      "travelMinutes": 15,
+      "unlockFlag": "chapter_08_complete"
+    },
+    {
+      "id": "jolbon_to_okjeo",
+      "fromLocationId": "jolbon_settlement",
+      "toLocationId": "okjeo",
+      "travelMode": "horse",
+      "travelMinutes": 18,
+      "unlockFlag": "chapter_09_complete"
+    },
+    {
+      "id": "xuantu_to_lelang",
+      "fromLocationId": "xuantu",
+      "toLocationId": "lelang",
+      "travelMode": "horse",
+      "travelMinutes": 10,
+      "unlockFlag": "han_frontier_open"
+    },
+    {
+      "id": "jolbon_to_goguryeo",
+      "fromLocationId": "jolbon_settlement",
+      "toLocationId": "goguryeo_capital",
+      "travelMode": "horse",
+      "travelMinutes": 20,
+      "unlockFlag": "final_chapter_complete"
+    }
+  ]
+}
