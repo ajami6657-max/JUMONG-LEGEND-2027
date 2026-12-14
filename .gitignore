@@ -1,0 +1,40 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+.gradle/
+.gradle-cache/
+
+# Android outputs and signing secrets
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
+local.properties
+
+# OS
+Thumbs.db
