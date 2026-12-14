@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "project": "JUMONG LEGEND 2027",
+  "note": "Story-world destinations for an original game interpretation. Some compounds are gameplay design expansions, not verified episode-specific sets. Production filming locations are not ancient in-world locations.",
+  "regions": [
+    {
+      "id": "buyeo",
+      "name": "Buyeo",
+      "unlock": "chapter_01",
+      "locations": [
+        [
+          "buyeo_palace",
+          "Buyeo Royal Palace",
+          "royal_hub"
+        ],
+        [
+          "inner_palace",
+          "Royal Residence / Inner Palace",
+          "story"
+        ],
+        [
+          "crown_prince_quarter",
+          "Crown Prince Quarter",
+          "story"
+        ],
+        [
+          "royal_training_yard",
+          "Royal Training Yard",
+          "combat_training"
+        ],
+        [
+          "buyeo_market",
+          "Buyeo Market",
+          "hub"
+        ],
+        [
+          "buyeo_barracks",
+          "Barracks and Army Parade Ground",
+          "army"
+        ],
+        [
+          "royal_prison",
+          "Royal Prison",
+          "mission"
+        ],
+        [
+          "ironworks",
+          "Ironworks / Blacksmith Quarter",
+          "crafting"
+        ],
+        [
+          "outer_village",
+          "Outer Farmland and Village",
+          "side_quests"
+        ]
+      ]
+    },
+    {
+      "id": "gojoseon_damul",
+      "name": "Gojoseon and Damul Resistance",
+      "unlock": "prologue",
+      "locations": [
+        [
+          "gojoseon_ruins",
+          "Gojoseon Ruins",
+          "exploration"
+        ],
+        [
+          "damul_hideout",
+          "Damul Resistance Hideout",
+          "story_hub"
+        ],
+        [
+          "mountain_pass",
+          "Mountain Pass and Forest Trails",
+          "travel"
+        ],
+        [
+          "haemosu_captive_site",
+          "Hae Mosu's Prison / Captive Site",
+          "story"
+        ],
+        [
+          "frontier_battlefield",
+          "Frontier Battlefield",
+          "battle"
+        ]
+      ]
+    },
+    {
+      "id": "habaek",
+      "name": "Habaek Lands",
+      "unlock": "chapter_03",
+      "locations": [
+        [
+          "habaek_riverbank",
+          "Habaek Riverbank",
+          "story"
+        ],
+        [
+          "habaek_village",
+          "Habaek Tribal Village",
+          "hub"
+        ],
+        [
+          "river_shrine",
+          "River Shrine and Waterfall",
+          "exploration"
+        ],
+        [
+          "ferry_crossing",
+          "Ferry Crossing",
+          "travel"
+        ]
+      ]
+    },
+    {
+      "id": "jolbon",
+      "name": "Jolbon",
+      "unlock": "chapter_05",
+      "locations": [
+        [
+          "jolbon_settlement",
+          "Jolbon Settlement",
+          "hub"
+        ],
+        [
+          "gyeru",
+          "Gye-ru Tribal District",
+          "diplomacy"
+        ],
+        [
+          "biryu",
+          "Biryu Tribal District",
+          "diplomacy"
+        ],
+        [
+          "haengin",
+          "Haeng-in Tribal District",
+          "diplomacy"
+        ],
+        [
+          "jolbon_council",
+          "Jolbon Council Hall",
+          "story"
+        ],
+        [
+          "damul_camp",
+          "Damul Army Camp",
+          "army_hub"
+        ],
+        [
+          "jolbon_fortress",
+          "Jolbon Fortress / Defensive Wall",
+          "battle"
+        ],
+        [
+          "mountain_citadel",
+          "Mountain Citadel",
+          "combat"
+        ],
+        [
+          "forest_hunting_grounds",
+          "Forest Hunting Grounds",
+          "exploration"
+        ],
+        [
+          "river_trade_road",
+          "River Valley and Trade Road",
+          "travel"
+        ]
+      ]
+    },
+    {
+      "id": "han_frontier",
+      "name": "Han Commanderies and Hostile Frontier",
+      "unlock": "chapter_08",
+      "locations": [
+        [
+          "xuantu",
+          "Xuantu Commandery",
+          "enemy_city"
+        ],
+        [
+          "lelang",
+          "Lelang Commandery",
+          "enemy_city"
+        ],
+        [
+          "han_garrison",
+          "Han Garrison Fort",
+          "enemy_outpost"
+        ],
+        [
+          "border_checkpoint",
+          "Border Checkpoint",
+          "mission"
+        ],
+        [
+          "siege_encampment",
+          "Siege Encampment",
+          "battle"
+        ]
+      ]
+    },
+    {
+      "id": "frontier_lands",
+      "name": "Neighboring Lands and Frontier Routes",
+      "unlock": "chapter_07",
+      "locations": [
+        [
+          "okjeo",
+          "Okjeo Coast and Village",
+          "hub"
+        ],
+        [
+          "northern_forest",
+          "Northern Forest",
+          "exploration"
+        ],
+        [
+          "eastern_pass",
+          "Eastern Mountain Pass",
+          "travel"
+        ],
+        [
+          "frontier_river",
+          "Frontier River Crossing",
+          "travel"
+        ],
+        [
+          "open_steppe",
+          "Open Steppe",
+          "mounted_travel"
+        ]
+      ]
+    },
+    {
+      "id": "goguryeo",
+      "name": "Early Goguryeo",
+      "unlock": "final_chapters",
+      "locations": [
+        [
+          "goguryeo_capital",
+          "First Goguryeo Capital",
+          "royal_hub"
+        ],
+        [
+          "goguryeo_palace",
+          "Royal Palace and Audience Hall",
+          "story"
+        ],
+        [
+          "capital_market",
+          "Capital Market and Residential Quarter",
+          "hub"
+        ],
+        [
+          "royal_arsenal",
+          "Royal Arsenal and Smithy",
+          "crafting"
+        ],
+        [
+          "capital_barracks",
+          "Capital Barracks and Training Ground",
+          "army"
+        ],
+        [
+          "capital_walls",
+          "City Walls and Main Gate",
+          "battle"
+        ],
+        [
+          "royal_tombs",
+          "Royal Tombs and Memorial Grounds",
+          "exploration"
+        ]
+      ]
+    }
+  ],
+  "production_locations": [
+    {
+      "id": "yongin_daejanggeum_park",
+      "name": "Yongin Daejanggeum Park",
+      "country": "South Korea",
+      "type": "filming_location_reference_only"
+    },
+    {
+      "id": "naju",
+      "name": "Naju",
+      "country": "South Korea",
+      "type": "production_location_reference_only"
+    }
+  ],
+  "platform_notes": [
+    "Stream regions instead of loading the whole world.",
+    "Profile every zone on Exynos 1280 and Mali GPU.",
+    "Do not ship unlicensed drama footage, actor likenesses, music, logos, or proprietary set assets."
+  ]
+}
