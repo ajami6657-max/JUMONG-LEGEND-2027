@@ -8,51 +8,51 @@
       "name": "Buyeo",
       "unlock": "chapter_01",
       "locations": [
-        [
-          "buyeo_palace",
-          "Buyeo Royal Palace",
-          "royal_hub"
-        ],
-        [
-          "inner_palace",
-          "Royal Residence / Inner Palace",
-          "story"
-        ],
-        [
-          "crown_prince_quarter",
-          "Crown Prince Quarter",
-          "story"
-        ],
-        [
-          "royal_training_yard",
-          "Royal Training Yard",
-          "combat_training"
-        ],
-        [
-          "buyeo_market",
-          "Buyeo Market",
-          "hub"
-        ],
-        [
-          "buyeo_barracks",
-          "Barracks and Army Parade Ground",
-          "army"
-        ],
-        [
-          "royal_prison",
-          "Royal Prison",
-          "mission"
-        ],
-        [
-          "ironworks",
-          "Ironworks / Blacksmith Quarter",
-          "crafting"
-        ],
-        [
-          "outer_village",
-          "Outer Farmland and Village",
-          "side_quests"
-        ]
+        {
+          "id": "buyeo_palace",
+          "name": "Buyeo Royal Palace",
+          "type": "royal_hub"
+        },
+        {
+          "id": "inner_palace",
+          "name": "Royal Residence / Inner Palace",
+          "type": "story"
+        },
+        {
+          "id": "crown_prince_quarter",
+          "name": "Crown Prince Quarter",
+          "type": "story"
+        },
+        {
+          "id": "royal_training_yard",
+          "name": "Royal Training Yard",
+          "type": "combat_training"
+        },
+        {
+          "id": "buyeo_market",
+          "name": "Buyeo Market",
+          "type": "hub"
+        },
+        {
+          "id": "buyeo_barracks",
+          "name": "Barracks and Army Parade Ground",
+          "type": "army"
+        },
+        {
+          "id": "royal_prison",
+          "name": "Royal Prison",
+          "type": "mission"
+        },
+        {
+          "id": "ironworks",
+          "name": "Ironworks / Blacksmith Quarter",
+          "type": "crafting"
+        },
+        {
+          "id": "outer_village",
+          "name": "Outer Farmland and Village",
+          "type": "side_quests"
+        }
       ]
     },
     {
@@ -60,31 +60,31 @@
       "name": "Gojoseon and Damul Resistance",
       "unlock": "prologue",
       "locations": [
-        [
-          "gojoseon_ruins",
-          "Gojoseon Ruins",
-          "exploration"
-        ],
-        [
-          "damul_hideout",
-          "Damul Resistance Hideout",
-          "story_hub"
-        ],
-        [
-          "mountain_pass",
-          "Mountain Pass and Forest Trails",
-          "travel"
-        ],
-        [
-          "haemosu_captive_site",
-          "Hae Mosu's Prison / Captive Site",
-          "story"
-        ],
-        [
-          "frontier_battlefield",
-          "Frontier Battlefield",
-          "battle"
-        ]
+        {
+          "id": "gojoseon_ruins",
+          "name": "Gojoseon Ruins",
+          "type": "exploration"
+        },
+        {
+          "id": "damul_hideout",
+          "name": "Damul Resistance Hideout",
+          "type": "story_hub"
+        },
+        {
+          "id": "mountain_pass",
+          "name": "Mountain Pass and Forest Trails",
+          "type": "travel"
+        },
+        {
+          "id": "haemosu_captive_site",
+          "name": "Hae Mosu's Prison / Captive Site",
+          "type": "story"
+        },
+        {
+          "id": "frontier_battlefield",
+          "name": "Frontier Battlefield",
+          "type": "battle"
+        }
       ]
     },
     {
@@ -92,26 +92,26 @@
       "name": "Habaek Lands",
       "unlock": "chapter_03",
       "locations": [
-        [
-          "habaek_riverbank",
-          "Habaek Riverbank",
-          "story"
-        ],
-        [
-          "habaek_village",
-          "Habaek Tribal Village",
-          "hub"
-        ],
-        [
-          "river_shrine",
-          "River Shrine and Waterfall",
-          "exploration"
-        ],
-        [
-          "ferry_crossing",
-          "Ferry Crossing",
-          "travel"
-        ]
+        {
+          "id": "habaek_riverbank",
+          "name": "Habaek Riverbank",
+          "type": "story"
+        },
+        {
+          "id": "habaek_village",
+          "name": "Habaek Tribal Village",
+          "type": "hub"
+        },
+        {
+          "id": "river_shrine",
+          "name": "River Shrine and Waterfall",
+          "type": "exploration"
+        },
+        {
+          "id": "ferry_crossing",
+          "name": "Ferry Crossing",
+          "type": "travel"
+        }
       ]
     },
     {
@@ -119,56 +119,56 @@
       "name": "Jolbon",
       "unlock": "chapter_05",
       "locations": [
-        [
-          "jolbon_settlement",
-          "Jolbon Settlement",
-          "hub"
-        ],
-        [
-          "gyeru",
-          "Gye-ru Tribal District",
-          "diplomacy"
-        ],
-        [
-          "biryu",
-          "Biryu Tribal District",
-          "diplomacy"
-        ],
-        [
-          "haengin",
-          "Haeng-in Tribal District",
-          "diplomacy"
-        ],
-        [
-          "jolbon_council",
-          "Jolbon Council Hall",
-          "story"
-        ],
-        [
-          "damul_camp",
-          "Damul Army Camp",
-          "army_hub"
-        ],
-        [
-          "jolbon_fortress",
-          "Jolbon Fortress / Defensive Wall",
-          "battle"
-        ],
-        [
-          "mountain_citadel",
-          "Mountain Citadel",
-          "combat"
-        ],
-        [
-          "forest_hunting_grounds",
-          "Forest Hunting Grounds",
-          "exploration"
-        ],
-        [
-          "river_trade_road",
-          "River Valley and Trade Road",
-          "travel"
-        ]
+        {
+          "id": "jolbon_settlement",
+          "name": "Jolbon Settlement",
+          "type": "hub"
+        },
+        {
+          "id": "gyeru",
+          "name": "Gye-ru Tribal District",
+          "type": "diplomacy"
+        },
+        {
+          "id": "biryu",
+          "name": "Biryu Tribal District",
+          "type": "diplomacy"
+        },
+        {
+          "id": "haengin",
+          "name": "Haeng-in Tribal District",
+          "type": "diplomacy"
+        },
+        {
+          "id": "jolbon_council",
+          "name": "Jolbon Council Hall",
+          "type": "story"
+        },
+        {
+          "id": "damul_camp",
+          "name": "Damul Army Camp",
+          "type": "army_hub"
+        },
+        {
+          "id": "jolbon_fortress",
+          "name": "Jolbon Fortress / Defensive Wall",
+          "type": "battle"
+        },
+        {
+          "id": "mountain_citadel",
+          "name": "Mountain Citadel",
+          "type": "combat"
+        },
+        {
+          "id": "forest_hunting_grounds",
+          "name": "Forest Hunting Grounds",
+          "type": "exploration"
+        },
+        {
+          "id": "river_trade_road",
+          "name": "River Valley and Trade Road",
+          "type": "travel"
+        }
       ]
     },
     {
@@ -176,31 +176,31 @@
       "name": "Han Commanderies and Hostile Frontier",
       "unlock": "chapter_08",
       "locations": [
-        [
-          "xuantu",
-          "Xuantu Commandery",
-          "enemy_city"
-        ],
-        [
-          "lelang",
-          "Lelang Commandery",
-          "enemy_city"
-        ],
-        [
-          "han_garrison",
-          "Han Garrison Fort",
-          "enemy_outpost"
-        ],
-        [
-          "border_checkpoint",
-          "Border Checkpoint",
-          "mission"
-        ],
-        [
-          "siege_encampment",
-          "Siege Encampment",
-          "battle"
-        ]
+        {
+          "id": "xuantu",
+          "name": "Xuantu Commandery",
+          "type": "enemy_city"
+        },
+        {
+          "id": "lelang",
+          "name": "Lelang Commandery",
+          "type": "enemy_city"
+        },
+        {
+          "id": "han_garrison",
+          "name": "Han Garrison Fort",
+          "type": "enemy_outpost"
+        },
+        {
+          "id": "border_checkpoint",
+          "name": "Border Checkpoint",
+          "type": "mission"
+        },
+        {
+          "id": "siege_encampment",
+          "name": "Siege Encampment",
+          "type": "battle"
+        }
       ]
     },
     {
@@ -208,31 +208,31 @@
       "name": "Neighboring Lands and Frontier Routes",
       "unlock": "chapter_07",
       "locations": [
-        [
-          "okjeo",
-          "Okjeo Coast and Village",
-          "hub"
-        ],
-        [
-          "northern_forest",
-          "Northern Forest",
-          "exploration"
-        ],
-        [
-          "eastern_pass",
-          "Eastern Mountain Pass",
-          "travel"
-        ],
-        [
-          "frontier_river",
-          "Frontier River Crossing",
-          "travel"
-        ],
-        [
-          "open_steppe",
-          "Open Steppe",
-          "mounted_travel"
-        ]
+        {
+          "id": "okjeo",
+          "name": "Okjeo Coast and Village",
+          "type": "hub"
+        },
+        {
+          "id": "northern_forest",
+          "name": "Northern Forest",
+          "type": "exploration"
+        },
+        {
+          "id": "eastern_pass",
+          "name": "Eastern Mountain Pass",
+          "type": "travel"
+        },
+        {
+          "id": "frontier_river",
+          "name": "Frontier River Crossing",
+          "type": "travel"
+        },
+        {
+          "id": "open_steppe",
+          "name": "Open Steppe",
+          "type": "mounted_travel"
+        }
       ]
     },
     {
@@ -240,41 +240,41 @@
       "name": "Early Goguryeo",
       "unlock": "final_chapters",
       "locations": [
-        [
-          "goguryeo_capital",
-          "First Goguryeo Capital",
-          "royal_hub"
-        ],
-        [
-          "goguryeo_palace",
-          "Royal Palace and Audience Hall",
-          "story"
-        ],
-        [
-          "capital_market",
-          "Capital Market and Residential Quarter",
-          "hub"
-        ],
-        [
-          "royal_arsenal",
-          "Royal Arsenal and Smithy",
-          "crafting"
-        ],
-        [
-          "capital_barracks",
-          "Capital Barracks and Training Ground",
-          "army"
-        ],
-        [
-          "capital_walls",
-          "City Walls and Main Gate",
-          "battle"
-        ],
-        [
-          "royal_tombs",
-          "Royal Tombs and Memorial Grounds",
-          "exploration"
-        ]
+        {
+          "id": "goguryeo_capital",
+          "name": "First Goguryeo Capital",
+          "type": "royal_hub"
+        },
+        {
+          "id": "goguryeo_palace",
+          "name": "Royal Palace and Audience Hall",
+          "type": "story"
+        },
+        {
+          "id": "capital_market",
+          "name": "Capital Market and Residential Quarter",
+          "type": "hub"
+        },
+        {
+          "id": "royal_arsenal",
+          "name": "Royal Arsenal and Smithy",
+          "type": "crafting"
+        },
+        {
+          "id": "capital_barracks",
+          "name": "Capital Barracks and Training Ground",
+          "type": "army"
+        },
+        {
+          "id": "capital_walls",
+          "name": "City Walls and Main Gate",
+          "type": "battle"
+        },
+        {
+          "id": "royal_tombs",
+          "name": "Royal Tombs and Memorial Grounds",
+          "type": "exploration"
+        }
       ]
     }
   ],
