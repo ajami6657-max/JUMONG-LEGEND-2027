@@ -19,8 +19,7 @@ namespace JumongLegend.Combat
             damage = hitDamage;
             lifetime = lifeSeconds;
             radius = collisionRadius;
-            if (velocity.sqrMagnitude > 0.01f)
-                transform.rotation = Quaternion.LookRotation(velocity, Vector3.up);
+            UpdateArrowOrientation();
         }
 
         private void Update()
@@ -52,6 +51,13 @@ namespace JumongLegend.Combat
 
             lifetime -= step;
             if (lifetime <= 0f) Destroy(gameObject);
+        }
+
+        private void UpdateArrowOrientation()
+        {
+            if (velocity.sqrMagnitude > 0.01f)
+                transform.rotation = Quaternion.LookRotation(velocity, Vector3.up)
+                    * Quaternion.Euler(90f, 0f, 0f);
         }
     }
 }
