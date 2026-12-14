@@ -11,11 +11,14 @@ namespace JumongLegend.Combat
         public float CurrentHealth { get; private set; }
         public bool IsDead { get; private set; }
         public event Action<CharacterHealth> Died;
+        private bool isGuarding;
+        public void SetGuarding(bool value) { isGuarding = value; }
         private void Awake() { CurrentHealth = Mathf.Max(1f, maxHealth); }
         public void TakeDamage(float amount)
         {
             if (IsDead || amount <= 0f) return;
-            CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
+            float appliedDamage = isGuarding ? amount * 0.35f : amount;
+            CurrentHealth = Mathf.Max(0f, CurrentHealth - appliedDamage);
             if (CurrentHealth > 0f) return;
             IsDead = true;
             Died?.Invoke(this);
