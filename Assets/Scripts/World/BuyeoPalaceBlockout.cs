@@ -76,6 +76,16 @@ namespace JumongLegend.World
             if (shader == null)
                 shader = Shader.Find("Standard");
 
+            if (shader == null)
+            {
+                shader = Shader.Find("Unlit/Color");
+                if (shader == null)
+                {
+                    Debug.LogError("No supported shader found for palace blockout materials.");
+                    return null;
+                }
+            }
+
             Material material = new Material(shader);
             material.color = color;
             return material;
@@ -290,6 +300,7 @@ namespace JumongLegend.World
             knobImage.raycastTarget = false;
 
             baseObject.GetComponent<MobileJoystick>().Initialize(motor, knobRect);
+            CreateCrosshair(canvasObject.transform);
 
             CreateActionButton(canvasObject.transform, "ATTACK", new Vector2(-175f, 175f),
                 () => combat.LightAttack(), new Color(0.65f, 0.18f, 0.12f, 0.88f));
@@ -303,6 +314,28 @@ namespace JumongLegend.World
                 () => combat.Dodge(), new Color(0.18f, 0.36f, 0.22f, 0.9f));
             CreateActionButton(canvasObject.transform, "BOW", new Vector2(-455f, 175f),
                 () => bow.FireArrow(), new Color(0.55f, 0.39f, 0.16f, 0.92f));
+        }
+
+        private void CreateCrosshair(Transform parent)
+        {
+            GameObject crosshairObject = new GameObject("Aim_Crosshair",
+                typeof(RectTransform), typeof(Text));
+            crosshairObject.transform.SetParent(parent, false);
+            RectTransform rect = crosshairObject.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(42f, 42f);
+
+            Text mark = crosshairObject.GetComponent<Text>();
+            mark.text = "+";
+            mark.alignment = TextAnchor.MiddleCenter;
+            mark.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            mark.fontSize = 34;
+            mark.fontStyle = FontStyle.Bold;
+            mark.color = new Color(1f, 0.92f, 0.68f, 0.9f);
+            mark.raycastTarget = false;
         }
 
         private void CreateActionButton(Transform parent, string label, Vector2 anchoredPosition,
