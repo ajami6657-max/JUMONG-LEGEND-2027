@@ -342,9 +342,15 @@
       "name_fa": "موک‌گو",
       "name_ko": "묵거",
       "actor": "Kim Min-chan",
-      "faction": "unknown",
+      "faction": "damul_goguryeo",
       "role": "supporting_character",
-      "gameplay": "story_npc"
+      "gameplay": "companion",
+      "relationships": [
+        "jumong",
+        "jaesa",
+        "moogol"
+      ],
+      "relationship_fa": "از همراهان جومونگ در مسیر تشکیل حکومت جدید."
     },
     {
       "id": "moogol",
@@ -353,7 +359,16 @@
       "actor": "Seo Beom-sik",
       "faction": "damul_goguryeo",
       "role": "warrior",
-      "gameplay": "companion"
+      "gameplay": "companion",
+      "relationships": [
+        "jumong",
+        "jaesa",
+        "mookgeo",
+        "oi",
+        "mari",
+        "hyeopbo"
+      ],
+      "relationship_fa": "از یاران جنگاور جومونگ و همراهان او در شکل‌گیری گوگوریو."
     },
     {
       "id": "jaesa",
@@ -362,7 +377,13 @@
       "actor": "Cha Kwang-soo",
       "faction": "damul_goguryeo",
       "role": "advisor",
-      "gameplay": "supporting_npc"
+      "gameplay": "companion",
+      "relationships": [
+        "jumong",
+        "moogol",
+        "mookgeo"
+      ],
+      "relationship_fa": "مشاور و همراه جومونگ در شکل‌گیری گوگوریو."
     },
     {
       "id": "bubeonno",
@@ -530,6 +551,18 @@
       ],
       "gameplay": "companion_squad",
       "description_fa": "گروه چهارنفره جومونگ و سه همراه وفادارش؛ اوی، ماری و هیوبو در مأموریت‌های داستانی و نبردها کنار جومونگ حضور دارند."
+    },
+    {
+      "id": "jumong_foundation_companions",
+      "name_fa": "یاران همراه جومونگ در بنیان‌گذاری گوگوریو",
+      "members": [
+        "jumong",
+        "jaesa",
+        "moogol",
+        "mookgeo"
+      ],
+      "gameplay": "founding_allies",
+      "description_fa": "جه‌سا، موگول و موک‌گو در کنار جومونگ از همراهان شکل‌گیری حکومت جدید هستند."
     }
   ]
 }
