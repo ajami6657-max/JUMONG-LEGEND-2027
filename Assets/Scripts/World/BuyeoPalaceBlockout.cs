@@ -265,8 +265,8 @@ namespace JumongLegend.World
             RectTransform baseRect = baseObject.GetComponent<RectTransform>();
             baseRect.anchorMin = Vector2.zero;
             baseRect.anchorMax = Vector2.zero;
-            baseRect.pivot = Vector2.zero;
-            baseRect.anchoredPosition = new Vector2(65f, 70f);
+            baseRect.pivot = new Vector2(0.5f, 0.5f);
+            baseRect.anchoredPosition = new Vector2(170f, 175f);
             baseRect.sizeDelta = new Vector2(210f, 210f);
             baseObject.GetComponent<Image>().color = new Color(0.1f, 0.13f, 0.15f, 0.5f);
 
@@ -278,7 +278,9 @@ namespace JumongLegend.World
             knobRect.anchorMax = new Vector2(0.5f, 0.5f);
             knobRect.pivot = new Vector2(0.5f, 0.5f);
             knobRect.sizeDelta = new Vector2(82f, 82f);
-            knobObject.GetComponent<Image>().color = new Color(0.82f, 0.76f, 0.62f, 0.82f);
+            Image knobImage = knobObject.GetComponent<Image>();
+            knobImage.color = new Color(0.82f, 0.76f, 0.62f, 0.82f);
+            knobImage.raycastTarget = false;
 
             baseObject.GetComponent<MobileJoystick>().Initialize(motor, knobRect);
         }
