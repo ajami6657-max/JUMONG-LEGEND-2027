@@ -241,14 +241,16 @@ namespace JumongLegend.World
             identity.SetFaction("damul_goguryeo");
             hero.AddComponent<CharacterHealth>();
             PlayerMeleeCombat combat = hero.AddComponent<PlayerMeleeCombat>();
-            CreateMobileControls(motor, combat);
+            PlayerBowCombat bow = hero.AddComponent<PlayerBowCombat>();
+            bow.SetAimCamera(gameplayCamera);
+            CreateMobileControls(motor, combat, bow);
 
             player = hero.transform;
             cameraObject.transform.LookAt(player.position + Vector3.up * 1.4f);
         }
 
 
-        private void CreateMobileControls(ThirdPersonMotor motor, PlayerMeleeCombat combat)
+        private void CreateMobileControls(ThirdPersonMotor motor, PlayerMeleeCombat combat, PlayerBowCombat bow)
         {
             if (FindObjectOfType<EventSystem>() == null)
                 new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
@@ -299,6 +301,8 @@ namespace JumongLegend.World
                 new Color(0.15f, 0.28f, 0.42f, 0.9f));
             CreateActionButton(canvasObject.transform, "DODGE", new Vector2(-315f, 300f),
                 () => combat.Dodge(), new Color(0.18f, 0.36f, 0.22f, 0.9f));
+            CreateActionButton(canvasObject.transform, "BOW", new Vector2(-455f, 175f),
+                () => bow.FireArrow(), new Color(0.55f, 0.39f, 0.16f, 0.92f));
         }
 
         private void CreateActionButton(Transform parent, string label, Vector2 anchoredPosition,
