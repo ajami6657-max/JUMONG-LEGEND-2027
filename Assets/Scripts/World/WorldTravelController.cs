@@ -27,6 +27,7 @@ namespace JumongLegend.World
         [Header("Data")]
         [SerializeField] private TextAsset routesJson;
         [SerializeField] private string startingLocationId = "buyeo_palace";
+        [SerializeField] private bool persistAcrossScenes = true;
 
         [Header("Events")]
         public UnityEvent<string> onTravelStarted;
@@ -40,6 +41,9 @@ namespace JumongLegend.World
 
         private void Awake()
         {
+            if (persistAcrossScenes)
+                DontDestroyOnLoad(gameObject);
+
             CurrentLocationId = startingLocationId;
             unlockedLocations.Add(startingLocationId);
 
