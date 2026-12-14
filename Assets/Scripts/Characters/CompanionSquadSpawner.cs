@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using JumongLegend.Characters;
+using JumongLegend.Combat;
 using UnityEngine;
 
 namespace JumongLegend.Characters
@@ -92,6 +93,11 @@ namespace JumongLegend.Characters
 
             CompanionFollowAI follow = companion.AddComponent<CompanionFollowAI>();
             follow.Initialize(player, offset);
+
+            CombatantIdentity identity = companion.AddComponent<CombatantIdentity>();
+            identity.SetFaction(entry.faction);
+            companion.AddComponent<CharacterHealth>();
+            companion.AddComponent<CompanionCombatAI>();
 
             spawnedCompanions.Add(companion);
         }
