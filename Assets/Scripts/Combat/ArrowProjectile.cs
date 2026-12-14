@@ -2,42 +2,56 @@ using UnityEngine;
 
 namespace JumongLegend.Combat
 {
+    /// <summary>Faction-aware lightweight arrow projectile for the mobile combat prototype.</summary>
     public sealed class ArrowProjectile : MonoBehaviour
     {
-        [SerializeField] private float speed = 32f;
-        [SerializeField] private float lifetime = 6f;
-        [SerializeField] private float damage = 25f;
+        private CombatantIdentity owner;
+        private Vector3 velocity;
+        private float damage;
+        private float lifetime;
+        private float radius;
 
-        private Vector3 direction;
-
-        public void Launch(Vector3 worldDirection)
+        public void Initialize(CombatantIdentity source, Vector3 direction, float speed,
+            float hitDamage, float lifeSeconds, float collisionRadius)
         {
-            direction = worldDirection.normalized;
-            if (direction.sqrMagnitude < 0.001f)
-                direction = transform.forward;
-            transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
-            Destroy(gameObject, lifetime);
+            owner = source;
+            velocity = direction.normalized * speed;
+            damage = hitDamage;
+            lifetime = lifeSeconds;
+            radius = collisionRadius;
+            if (velocity.sqrMagnitude > 0.01f)
+                transform.rotation = Quaternion.LookRotation(velocity, Vector3.up);
         }
 
         private void Update()
         {
-            Vector3 step = direction * speed * Time.deltaTime;
-            if (Physics.Raycast(transform.position, direction, out RaycastHit hit, step.magnitude + 0.1f))
+            float step = Time.deltaTime;
+            Vector3 displacement = velocity * step;
+            float distance = displacement.magnitude;
+            if (distance > 0f)
             {
-                // Targets may implement IDamageable; no dependency on a specific enemy class.
-                var target = hit.collider.GetComponentInParent<IDamageable>();
-                if (target != null)
-                    target.TakeDamage(damage);
-                Destroy(gameObject);
-                return;
+                RaycastHit[] hits = Physics.SphereCastAll(transform.position, radius,
+                    displacement.normalized, distance, Physics.DefaultRaycastLayers,
+                    QueryTriggerInteraction.Ignore);
+                System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+                foreach (RaycastHit hit in hits)
+                {
+                    if (hit.collider == null) continue;
+                    CombatantIdentity target = hit.collider.GetComponentInParent<CombatantIdentity>();
+                    if (target == owner) continue;
+                    if (target != null && owner != null && owner.IsHostileTo(target))
+                    {
+                        CharacterHealth targetHealth = target.GetComponent<CharacterHealth>();
+                        if (targetHealth != null) targetHealth.TakeDamage(damage);
+                    }
+                    Destroy(gameObject);
+                    return;
+                }
+                transform.position += displacement;
             }
 
-            transform.position += step;
+            lifetime -= step;
+            if (lifetime <= 0f) Destroy(gameObject);
         }
-    }
-
-    public interface IDamageable
-    {
-        void TakeDamage(float amount);
     }
 }
