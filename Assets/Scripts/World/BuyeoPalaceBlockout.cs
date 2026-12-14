@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using JumongLegend.Player;
+using JumongLegend.Combat;
 
 namespace JumongLegend.World
 {
@@ -236,14 +237,18 @@ namespace JumongLegend.World
             controller.radius = 0.42f;
             controller.center = new Vector3(0f, 1f, 0f);
             ThirdPersonMotor motor = hero.AddComponent<ThirdPersonMotor>();
-            CreateMobileControls(motor);
+            CombatantIdentity identity = hero.AddComponent<CombatantIdentity>();
+            identity.SetFaction("damul_goguryeo");
+            hero.AddComponent<CharacterHealth>();
+            PlayerMeleeCombat combat = hero.AddComponent<PlayerMeleeCombat>();
+            CreateMobileControls(motor, combat);
 
             player = hero.transform;
             cameraObject.transform.LookAt(player.position + Vector3.up * 1.4f);
         }
 
 
-        private void CreateMobileControls(ThirdPersonMotor motor)
+        private void CreateMobileControls(ThirdPersonMotor motor, PlayerMeleeCombat combat)
         {
             if (FindObjectOfType<EventSystem>() == null)
                 new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
@@ -283,6 +288,51 @@ namespace JumongLegend.World
             knobImage.raycastTarget = false;
 
             baseObject.GetComponent<MobileJoystick>().Initialize(motor, knobRect);
+
+            CreateActionButton(canvasObject.transform, "ATTACK", new Vector2(-175f, 175f),
+                () => combat.LightAttack(), new Color(0.65f, 0.18f, 0.12f, 0.88f));
+            CreateActionButton(canvasObject.transform, "HEAVY", new Vector2(-175f, 300f),
+                () => combat.HeavyAttack(), new Color(0.45f, 0.12f, 0.10f, 0.9f));
+            bool guarding = false;
+            CreateActionButton(canvasObject.transform, "GUARD", new Vector2(-315f, 175f),
+                () => { guarding = !guarding; combat.SetGuarding(guarding); },
+                new Color(0.15f, 0.28f, 0.42f, 0.9f));
+            CreateActionButton(canvasObject.transform, "DODGE", new Vector2(-315f, 300f),
+                () => combat.Dodge(), new Color(0.18f, 0.36f, 0.22f, 0.9f));
+        }
+
+        private void CreateActionButton(Transform parent, string label, Vector2 anchoredPosition,
+            UnityEngine.Events.UnityAction action, Color color)
+        {
+            GameObject buttonObject = new GameObject(label + "_Button",
+                typeof(RectTransform), typeof(Image), typeof(Button));
+            buttonObject.transform.SetParent(parent, false);
+            RectTransform rect = buttonObject.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(1f, 0f);
+            rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = anchoredPosition;
+            rect.sizeDelta = new Vector2(116f, 100f);
+            Image image = buttonObject.GetComponent<Image>();
+            image.color = color;
+            Button button = buttonObject.GetComponent<Button>();
+            button.onClick.AddListener(action);
+
+            GameObject textObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            textObject.transform.SetParent(buttonObject.transform, false);
+            RectTransform textRect = textObject.GetComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = Vector2.zero;
+            textRect.offsetMax = Vector2.zero;
+            Text text = textObject.GetComponent<Text>();
+            text.text = label;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.fontSize = 20;
+            text.fontStyle = FontStyle.Bold;
+            text.color = Color.white;
+            text.raycastTarget = false;
         }
 
         private void LateUpdate()
