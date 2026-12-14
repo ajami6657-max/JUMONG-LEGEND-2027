@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using JumongLegend.Player;
 
 namespace JumongLegend.World
@@ -233,10 +235,52 @@ namespace JumongLegend.World
             controller.height = 2f;
             controller.radius = 0.42f;
             controller.center = new Vector3(0f, 1f, 0f);
-            hero.AddComponent<ThirdPersonMotor>();
+            ThirdPersonMotor motor = hero.AddComponent<ThirdPersonMotor>();
+            CreateMobileControls(motor);
 
             player = hero.transform;
             cameraObject.transform.LookAt(player.position + Vector3.up * 1.4f);
+        }
+
+
+        private void CreateMobileControls(ThirdPersonMotor motor)
+        {
+            if (FindObjectOfType<EventSystem>() == null)
+                new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+
+            GameObject canvasObject = new GameObject("MobileControlsCanvas",
+                typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            Canvas canvas = canvasObject.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 20;
+
+            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080f, 1920f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            GameObject baseObject = new GameObject("MoveJoystick",
+                typeof(RectTransform), typeof(Image), typeof(MobileJoystick));
+            baseObject.transform.SetParent(canvasObject.transform, false);
+            RectTransform baseRect = baseObject.GetComponent<RectTransform>();
+            baseRect.anchorMin = Vector2.zero;
+            baseRect.anchorMax = Vector2.zero;
+            baseRect.pivot = Vector2.zero;
+            baseRect.anchoredPosition = new Vector2(65f, 70f);
+            baseRect.sizeDelta = new Vector2(210f, 210f);
+            baseObject.GetComponent<Image>().color = new Color(0.1f, 0.13f, 0.15f, 0.5f);
+
+            GameObject knobObject = new GameObject("JoystickKnob",
+                typeof(RectTransform), typeof(Image));
+            knobObject.transform.SetParent(baseObject.transform, false);
+            RectTransform knobRect = knobObject.GetComponent<RectTransform>();
+            knobRect.anchorMin = new Vector2(0.5f, 0.5f);
+            knobRect.anchorMax = new Vector2(0.5f, 0.5f);
+            knobRect.pivot = new Vector2(0.5f, 0.5f);
+            knobRect.sizeDelta = new Vector2(82f, 82f);
+            knobObject.GetComponent<Image>().color = new Color(0.82f, 0.76f, 0.62f, 0.82f);
+
+            baseObject.GetComponent<MobileJoystick>().Initialize(motor, knobRect);
         }
 
         private void LateUpdate()
