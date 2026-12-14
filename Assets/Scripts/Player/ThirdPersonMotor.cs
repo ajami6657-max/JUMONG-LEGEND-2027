@@ -12,6 +12,8 @@ namespace JumongLegend.Player
 
         private CharacterController controller;
         private float verticalVelocity;
+        private Vector2 externalInput;
+        private bool hasExternalInput;
 
         private void Awake()
         {
@@ -24,7 +26,9 @@ namespace JumongLegend.Player
         {
             // Uses Unity's legacy axes as a simple prototype fallback.
             // Mobile UI can call SetMoveInput from on-screen controls.
-            Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            Vector2 input = hasExternalInput
+                ? externalInput
+                : new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
             Move(input);
         }
 
@@ -53,6 +57,16 @@ namespace JumongLegend.Player
             controller.Move(velocity * Time.deltaTime);
         }
 
-        public void SetMoveInput(Vector2 input) => Move(input);
+        public void SetMoveInput(Vector2 input)
+        {
+            externalInput = Vector2.ClampMagnitude(input, 1f);
+            hasExternalInput = true;
+        }
+
+        public void ClearExternalMoveInput()
+        {
+            externalInput = Vector2.zero;
+            hasExternalInput = false;
+        }
     }
 }
